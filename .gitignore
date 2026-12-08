@@ -4,3 +4,5 @@ test.sh
 nvim
 *.spl
 *.sug
+.aider*
+*.DS_Store
