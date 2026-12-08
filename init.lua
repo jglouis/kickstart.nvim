@@ -590,6 +590,11 @@ do
       -- Jump to the definition of the word under your cursor.
       -- This is where a variable was first declared, or where a function is defined, etc.
       -- To jump back, press <C-t>.
+      -- `gd` is the main mapping. Without it, `gd` falls back to Vim's built-in
+      -- "go to local declaration" (a plain text search in the current file), which
+      -- only sometimes lands on the right spot. `grd` is kept as an alias that
+      -- matches Neovim's gr* LSP defaults.
+      vim.keymap.set('n', 'gd', builtin.lsp_definitions, { buffer = buf, desc = '[G]oto [D]efinition' })
       vim.keymap.set('n', 'grd', builtin.lsp_definitions, { buffer = buf, desc = '[G]oto [D]efinition' })
 
       -- Fuzzy find all the symbols in your current document.
@@ -696,6 +701,7 @@ do
 
       -- WARN: This is not Goto Definition, this is Goto Declaration.
       --  For example, in C this would take you to the header.
+      map('gD', vim.lsp.buf.declaration, '[G]oto [D]eclaration')
       map('grD', vim.lsp.buf.declaration, '[G]oto [D]eclaration')
 
       -- The following two autocommands are used to highlight references of the
